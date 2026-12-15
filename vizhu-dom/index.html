@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вижу дом — тренажёр курьера</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Найди дом на карте Невского района Санкт-Петербурга. Тренажёр для курьеров с подсказками и повторением ошибок.">
+<link rel="icon" href="logo.svg"><link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="district.js"></script><script defer src="map.js"></script><script defer src="training.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14m0 3h.01"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-3.8-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M5 5.5v13c0 1 .8 1.4 1.6.9l9.1-6.5a1 1 0 0 0 0-1.8L6.6 4.6Q5 3.9 5 5.5ZM20 5v14"/></symbol>
+<symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+<symbol id="no" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header><div class="brand"><img src="logo.svg" alt="" width="39" height="42">Вижу дом</div>
+<div class="location"><svg><use href="#pin"/></svg>Невский район, Санкт-Петербург</div>
+<nav><button id="restart" title="Выбрать сложность и начать заново" aria-label="Перезапуск с выбором сложности"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a8.6 8.6 0 1 1 1.1 7"/></svg><span>Перезапуск</span></button><button id="help" aria-label="Как играть"><svg><use href="#question"/></svg><span>Как играть</span></button></nav>
+</header>
+<main>
+<canvas id="map" tabindex="0" aria-label="Карта Невского района. Нажми на дом или перемещай карту стрелками и выбирай дом в центре клавишей Enter."></canvas>
+<div id="score" aria-label="Результат тренировки">
+<button data-tip="Верные ответы" aria-expanded="false"><i><svg><use href="#yes"/></svg></i><b id="right">0</b></button>
+<button data-tip="Ошибки и пропуски" aria-expanded="false"><i><svg><use href="#no"/></svg></i><b id="wrong">0</b></button>
+</div>
+<div id="scoreTip" role="tooltip" hidden></div>
+<section id="panel" hidden>
+<img class="hero" src="courier.svg" alt="" width="400" height="155">
+<div class="content">
+<div class="row"><span id="level"><i class="bars"><i></i><i></i><i></i></i><span id="levelName"></span></span>
+<span id="count"></span></div>
+<div id="progress"></div>
+<div aria-live="polite">
+<div id="label">Найди дом на карте</div>
+<h1 id="target"></h1>
+<div id="feedback" hidden></div></div>
+<button class="primary" id="check">Проверить</button>
+<div class="actions" id="actions"><button id="hint"><svg><use href="#bulb"/></svg>Подсказка</button><button id="skipBtn"><svg><use href="#skip"/></svg>Пропустить</button></div>
+</div></section>
+<div id="msg" role="status" hidden></div>
+<div class="footer"><div id="scale"></div><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+</main>
+<dialog id="modal"><button id="close" aria-label="Закрыть"><svg><use href="#no"/></svg></button><div id="details"></div></dialog>
+</body></html>
