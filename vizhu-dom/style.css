@@ -34,6 +34,7 @@ h1{font-size:1.69rem;line-height:1.24;letter-spacing:-.9px;font-weight:800;margi
 #msg{position:absolute;bottom:32px;left:calc(50% + 140px);transform:translateX(-50%);border-radius:18px;background:#24223bea;color:white;padding:13px 22px;max-width:90%;width:max-content;text-align:center;pointer-events:none;font-size:.96rem;font-weight:600;box-shadow:var(--shadow)}
 dialog{border:none;padding:28px;width:min(410px,92vw);color:var(--ink);max-height:90dvh;overflow-y:auto;user-select:text}dialog::backdrop{background:#211b3f59;backdrop-filter:blur(3px)}
 #close{position:absolute;right:12px;top:12px;border-radius:50%;width:40px;height:40px}
+#details h2[tabindex="-1"]:focus{outline:none}
 h2{font-size:1.4rem;letter-spacing:-.6px;margin:0 25px 20px 0}p{line-height:1.5;color:var(--sub);margin:14px 0}p b{color:var(--ink)}
 #details .primary{margin-top:20px}.option{display:flex;flex-direction:column;align-items:start;border:1.5px solid #e8e7ee;width:100%;border-radius:15px;padding:14px 16px;margin:10px 0;gap:4px;text-align:left}small{font-size:.875rem;color:var(--sub);font-weight:600}
 .text{margin:16px auto 0;display:block;padding:6px}
